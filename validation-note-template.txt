@@ -1,0 +1,29 @@
+Validation note for Assignment 5
+
+Keep the note brief. Include the calculation, expected result, R result,
+tolerance, and what each check verifies. Include the checks in your R code.
+
+1. Mean shock
+   Show your hand calculation of the mean and your Gauss–Legendre
+   result using the density you derived.
+
+2. Inverse CDF
+   Give the chosen probability and solve for the shock by hand.
+   Record what your code returns there and at one endpoint.
+
+3. Expected utility at l = 1
+   Show consumption and utility by hand using inputs.R. Record the value
+   returned by each of your two R functions.
+
+4. Solver results
+   Report feasibility and objective values at and near the returned
+   choices. Note what changed with more quadrature nodes or with a
+   larger or different sample of shocks.
+
+Reproducing the run
+   Give the entry command, R and package versions, node and draw counts,
+   and the seed or seeds used.
+
+AI use
+   Say which tool you used, what help you got, what you used or changed,
+   and which independent check you ran. If you did not use AI, state that.
