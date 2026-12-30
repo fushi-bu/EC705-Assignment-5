@@ -26,3 +26,29 @@ rule <- statmod::gauss.quad(2L, kind = "legendre")
 # this step is pretty straightforward; recenter and rescale based on length of interval
 nodes <- 0.5 * rule$nodes + 2.5
 weights <- 0.5 * rule$weights
+# now let's construct the big function to optimize
+first_part <- function(l) {
+    return((assignment5_inputs$w * l) ^ assignment5_inputs$alpha)
+}
+second_part <- function(l) {
+    return(assignment5_inputs$beta * sum(weights * (l ^ nodes) * 2 * (nodes - 2)))
+}
+objective_function <- function(l) {
+    return(first_part(l) - second_part(l))
+}
+#test a few values of l to see if the objective function is working as expected
+test_l_values <- c(0, 0.5, 1, 2, 3, 4)
+sapply(test_l_values, objective_function) # [1]   0.0000000   0.8402312   0.4142136  -4.4283514 -16.8318630 -39.3608740
+# it seems from our quick test that max appears to be somewhere between 0.5 and 1!
+optimize(objective_function, c(0,10), maximum = TRUE) # no need to go higher than 10 
+#since the objective function is decreasing after l=1, so we can restrict our search to [0,10]
+#we can also show this by taking derivatives, but we will skip that step here...
+optimal_l = optimize(objective_function, c(0,10), maximum = TRUE)$maximum
+optimal_expected_utility = optimize(objective_function, c(0,10), maximum = TRUE)$objective
+optimal_consumption = optimal_l * assignment5_inputs$w
+c(optimal_consumption, optimal_l, optimal_expected_utility) # [1] 1.0853535 0.5426767 0.8436863
+# And we're done with the first approach!
+
+##############################################
+
+# Method 2: Monte Carlo Simulation
