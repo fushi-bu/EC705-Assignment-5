@@ -96,9 +96,9 @@ optimal_consumption = optimal_l * assignment5_inputs$w
 c(optimal_consumption, optimal_l, optimal_expected_utility)
 # not good to reuse variable names, but we are just checking two results semi-by-hand for simplicity.
 #...as long as we are careful in running code in order.
-#[1] 1.0851650 0.5425825 0.8437715
+#[1] 1.0851650 0.5425825 0.8437715 (More nodes, more precise)
 #...compare with before:
-#[1] 1.0853535 0.5426767 0.8436863
+#[1] 1.0853535 0.5426767 0.8436863 (Less nodes, less precise)
 #...very similar results even with 10 nodes instead of 2, so our method is very stable for this utility function!
 
 
@@ -148,4 +148,40 @@ c(optimal_consumption_mc, optimal_l_mc, optimal_expected_utility_mc)
 # [1] 1.0851047 0.5425524 0.8436365
 # And we're done with the second approach! Now for the checks...
 
-# 1. Check feasibility and the relevant optimality conditions for each returned solution
+# 1. Check feasibility and the relevant optimality conditions for each returned solution.
+# comparing results from both methods:
+c(optimal_consumption, optimal_l, optimal_expected_utility) - c(optimal_consumption_mc, optimal_l_mc, optimal_expected_utility_mc)
+# [1] 6.032548e-05 3.016274e-05 1.350157e-04
+# given the extremely close similarity between both, we know for sure that feasbility is still satisifed.
+# optimiality should also be satisfied, but let's check the first order condition just in case:
+# the only thing that changes is the second part of the objective function, so we only need to modify the second part of the function.
+
+second_part_derivative_mc  <- function(l) {
+    return(assignment5_inputs$beta * mean(e_samples * (l ^ (e_samples - 1))))
+}
+derivative_of_first_part(optimal_l_mc) - second_part_derivative_mc(optimal_l_mc) # again its basically 0, so the first order condition is satisfied.  
+
+# 2. Compare the objective at the reported labor choice and at a nearby feasible choice on each available side
+h <- 0.01
+a <- optimal_l_mc - h
+b <- optimal_l_mc + h
+c(objective_function_mc(a), objective_function_mc(optimal_l_mc), objective_function_mc(b))
+#[1] 0.8434463 0.8436365 0.8434457 
+# again, like above, nearby values are lower than the optimal value, good!
+
+# 3. When using a finite search interval, explain your bounds and check sensitivity to them.
+# identical to the quadrature method, we are using [0,10] as our search interval for l. We can justify this choice by noting that the objective function is decreasing after l=1,
+# etc...similar explanation as above!
+
+# 4. For Monte Carlo, increase the number of draws and repeat the solve with a new seed.
+set.seed(20040325)
+N <- 10000000
+u <- runif(N)
+e_samples <- inverse_cdf(u)
+optimal_l_mc = optimize(objective_function_mc, c(0,10), maximum = TRUE)$maximum
+optimal_expected_utility_mc = optimize(objective_function_mc, c(0,10), maximum = TRUE)$objective
+optimal_consumption_mc = optimal_l_mc * assignment5_inputs$w
+c(optimal_consumption_mc, optimal_l_mc, optimal_expected_utility_mc)
+# [1] 1.0851683 0.5425841 0.8437756 (N greater, more precise)
+# ...compare with before:
+# [1] 0.8434463 0.8436365 0.8434457  (N smaller, less precise)
