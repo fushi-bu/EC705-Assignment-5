@@ -47,7 +47,58 @@ optimal_l = optimize(objective_function, c(0,10), maximum = TRUE)$maximum
 optimal_expected_utility = optimize(objective_function, c(0,10), maximum = TRUE)$objective
 optimal_consumption = optimal_l * assignment5_inputs$w
 c(optimal_consumption, optimal_l, optimal_expected_utility) # [1] 1.0853535 0.5426767 0.8436863
-# And we're done with the first approach!
+# And we're done with the first approach! Now for the checks...
+
+# 1. Check feasibility and the relevant optimality conditions for each returned solution
+c(optimal_consumption, optimal_l, optimal_expected_utility) # are all greater than 0, so feasible is good.
+optimal_consumption - optimal_l * assignment5_inputs$w # 0, so the constraint is satisfied.
+derivative_of_first_part <- function(l) {
+    return(assignment5_inputs$alpha * assignment5_inputs$w^assignment5_inputs$alpha * l^(assignment5_inputs$alpha - 1))
+}
+derivative_of_second_part <- function(l) {
+    return(assignment5_inputs$beta * sum(weights * 2 * (nodes - 2) * nodes * (l ^ (nodes - 1))))
+}
+derivative_of_first_part(optimal_l) - derivative_of_second_part(optimal_l) # basically 0, so the first order condition is satisfied.
+
+# 2. Compare the objective at the reported labor choice and at a nearby feasible choice on each available side.
+h <- 0.01
+a <- optimal_l - h
+b <- optimal_l + h
+c(objective_function(a), objective_function(optimal_l), objective_function(b))
+# [1] 0.8434960 0.8436863 0.8434954, nearby values are lower than the optimal value, good!
+
+# 3. When using a finite search interval, explain your bounds and check sensitivity to them.
+#here we are using [0,10] as our search interval for l. We can justify this choice by noting that the objective function is decreasing after l=1, 
+#so we can restrict our search to [0,10]. Could even be [0,2], so let's check
+c(optimize(objective_function, c(0,2), maximum = TRUE)$objective, 
+    optimize(objective_function, c(0,3), maximum = TRUE)$objective,
+    optimize(objective_function, c(0,4), maximum = TRUE)$objective,
+    optimize(objective_function, c(0,5), maximum = TRUE)$objective,
+    optimize(objective_function, c(0,10), maximum = TRUE)$objective,
+    optimise(objective_function, c(0,1000), maximum = TRUE)$objective
+) # [1] 0.8436863 0.8436863 0.8436863 0.8436863 0.8436863 0.8436863
+# all the same, so we can conclude that our choice of [0,10] is reasonable and not sensitive to the upper bound.
+
+# 4. Increase the number of Gauss-Legendre nodes and rerun the solve.
+rule <- statmod::gauss.quad(10L, kind = "legendre")
+nodes <- 0.5 * rule$nodes + 2.5
+weights <- 0.5 * rule$weights
+second_part <- function(l) {
+    return(assignment5_inputs$beta * sum(weights * (l ^ nodes) * 2 * (nodes - 2)))
+} #putting this here again to update the function, but we could've just made the function more adpatable to
+#node changes by introducing an n argument to the function, but this is fine for now.
+objective_function <- function(l) {
+    return(first_part(l) - second_part(l))
+}
+optimal_l = optimize(objective_function, c(0,10), maximum = TRUE)$maximum
+optimal_expected_utility = optimize(objective_function, c(0,10), maximum = TRUE)$objective
+optimal_consumption = optimal_l * assignment5_inputs$w
+c(optimal_consumption, optimal_l, optimal_expected_utility) 
+#[1] 1.0851650 0.5425825 0.8437715
+#...compare with before:
+# [1] 1.0851650 0.5425825 0.8437715
+#...same results even with 10 nodes instead of 2, so our method is very stable for this utility function!
+
 
 ##############################################
 
