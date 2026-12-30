@@ -44,4 +44,17 @@ inverse_cdf(0) # = 2, which is the lower endpoint of epsilon
 # epsilon = 3, since epsilon belongs to [2, 3].
 inverse_cdf(1) # = 3, which is the upper endpoint of epsilon! We're good to go!
 
+# 3. Expected Utility Hand-check
+# Expected utility. Set l = 1 and use the values in inputs.R. Compute consumption and expected utility by hand. 
+# Compare that value with the output of both expectation functions at l = 1.
 
+# Computing consumption and expected utility by hand:
+source("inputs.R")
+l <- 1
+consumption <- l * assignment5_inputs$w
+expected_utility_hand <- sqrt(consumption) - assignment5_inputs$beta
+expected_utility_quadrature <- objective_function(1)
+expected_utility_mc <- objective_function_mc(1)
+c(expected_utility_hand, expected_utility_quadrature, expected_utility_mc)
+# [1] 0.4142136 0.4142136 0.4142136
+# Everything matches! The hand-calculated expected utility is the same as the output of both expectation functions at l = 1.
