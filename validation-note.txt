@@ -1,0 +1,71 @@
+Validation note for Assignment 5
+
+Keep the note brief. Include the calculation, expected result, R result,
+tolerance, and what each check verifies. Include the checks in your R code.
+
+NOTE: I often use the pronoun "we" in notes even though I mean "I", just a sidenote.
+(I feel like I'm speaking from the perspective of both the person who is viewing my work
+ and myself, so I like to incorporate both in my speech haha)
+
+
+1. Mean shock
+   Show your hand calculation of the mean and your Gauss–Legendre
+   result using the density you derived.
+
+   The density is derived by taking the first derivative of the CDF that we are given.
+   By taking the integral by hand (steps shown in handschecks.R, beginning at line 16), 
+   we can get the exact expected value = 8/3. And using Gauss-Legendre, we get the exact
+   same results, because the approximation is exact for 2n-1 degree polynomials, and the 
+   expected value of e => E[e] is a polynomial of degree 2 (we used 2 nodes so we're good).
+
+
+2. Inverse CDF
+   Give the chosen probability and solve for the shock by hand.
+   Record what your code returns there and at one endpoint.
+
+   Our chosen probability was u = 0.5. We solved for this already in handschecks.R.
+   Beginning at line 34, we solved for e by hand for u = 0.5 which gave us e = 2.707.
+   And, our endpoints for u = 0,1 gave us e = 2,3; they both make sense!
+
+
+3. Expected utility at l = 1
+   Show consumption and utility by hand using inputs.R. Record the value
+   returned by each of your two R functions.
+
+   We did the calculation by hand in handchecks.R, line 51. Then, we used the functions
+   that we made in inputs.R and checked their values compared to what we derived by hand.
+   All three values were the same = 0.4142136
+
+
+4. Solver results
+   Report feasibility and objective values at and near the returned
+   choices. Note what changed with more quadrature nodes or with a
+   larger or different sample of shocks.
+
+   This was shown in inputs.R already, but just putting them here:
+   #[1] 1.0851650 0.5425825 0.8437715 (More nodes, more precise)
+   #[1] 1.0853535 0.5426767 0.8436863 (Less nodes, less precise)
+   #[1] 1.0851683 0.5425841 0.8437756 (N greater, more precise)
+   #[1] 0.8434463 0.8436365 0.8434457 (N smaller, less precise)
+   More notes / larger samples means that we get more precise results.
+   As we can see, the more nodes / larger samples values are so close together,
+   but there are still some small differences between the less nodes / smaller sample
+   values.
+
+Reproducing the run
+   Give the entry command, R and package versions, node and draw counts,
+   and the seed or seeds used.
+
+   - Entry command: source("inputs.R"); source("handchecks.R")
+   - R version: R version 4.6.0 (2026-04-24)
+   - statmod version: 1.5.2
+   - Quadrature nodes: 2 and 10
+   - Monte Carlo draws: 10,000 and 10,000,000
+   - Random seeds: 705 for 10,000 and 20040325 for 10,000,000
+
+AI use
+   Say which tool you used, what help you got, what you used or changed,
+   and which independent check you ran. If you did not use AI, state that.
+
+   No AI was used in completing this assignment. 
+   All code, explanations, etc, are completed by myself.

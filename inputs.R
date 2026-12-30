@@ -1,5 +1,6 @@
 # EC705b Assignment 5. Example inputs for testing both methods.
 assignment5_inputs <- list(alpha = 0.5, beta = 1, w = 2)
+R.version.string
 # the optimization problem we are considering is:
 # max( E[c^alpha - beta * l ^ e] ) subject to c = wl
 # <==> ...by linearity of expectation....
@@ -21,6 +22,7 @@ assignment5_inputs <- list(alpha = 0.5, beta = 1, w = 2)
 
 install.packages("statmod")
 library(statmod) #installing and using statmod package for Gaussian quadrature gives us the nodes and weights
+packageVersion("statmod")
 rule <- statmod::gauss.quad(2L, kind = "legendre")
 # ...rescale to [2,3] using change of variables from lecture 7 page 37...
 # this step is pretty straightforward; recenter and rescale based on length of interval
