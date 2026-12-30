@@ -185,3 +185,16 @@ c(optimal_consumption_mc, optimal_l_mc, optimal_expected_utility_mc)
 # [1] 1.0851683 0.5425841 0.8437756 (N greater, more precise)
 # ...compare with before:
 # [1] 0.8434463 0.8436365 0.8434457  (N smaller, less precise)
+
+
+##########################################################
+
+# Checking the differences between the two methods:
+# For the quadrature method, we have:
+# [1] 1.0851650 0.5425825 0.8437715 (More nodes, more precise)
+# For the Monte Carlo method, we have:
+# [1] 1.0851683 0.5425841 0.8437756 (N greater, more precise)
+
+# Yes, for the more precise results, the two methods are very close to each other, 
+# which is a good sign that both methods are working correctly and producing similar results for this optimization problem!
+# And we are done!
