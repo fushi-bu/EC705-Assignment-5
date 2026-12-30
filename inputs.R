@@ -93,13 +93,26 @@ objective_function <- function(l) {
 optimal_l = optimize(objective_function, c(0,10), maximum = TRUE)$maximum
 optimal_expected_utility = optimize(objective_function, c(0,10), maximum = TRUE)$objective
 optimal_consumption = optimal_l * assignment5_inputs$w
-c(optimal_consumption, optimal_l, optimal_expected_utility) 
+c(optimal_consumption, optimal_l, optimal_expected_utility)
+# not good to reuse variable names, but we are just checking two results semi-by-hand for simplicity.
+#...as long as we are careful in running code in order.
 #[1] 1.0851650 0.5425825 0.8437715
 #...compare with before:
-# [1] 1.0851650 0.5425825 0.8437715
-#...same results even with 10 nodes instead of 2, so our method is very stable for this utility function!
+#[1] 1.0853535 0.5426767 0.8436863
+#...very similar results even with 10 nodes instead of 2, so our method is very stable for this utility function!
 
 
 ##############################################
 
 # Method 2: Monte Carlo Simulation
+# ...Monte Carlo simulation is a numerical integration method that uses random sampling to estimate.
+# The parameter of interest is E(l ^ e) = integral from 2 to 3 of (l ^ e) * 2(e-2) de (expected value of l ^ e). 
+# Instead of estimating the integral like we just did, we can estimate the expected value by simulating random draws of e from its distribution and taking
+# the average of beta * l ^ e over those draws!
+
+# We have the CDF, so we may use the inverse transform method to generate random draws of e from its distribution.
+#...from lecture 7 slide 42, we can use the inverse transform method to generate random draws from a distribution given its CDF.
+#solving for the inverse CDF, we have:
+inverse_cdf <- function(u) {
+  return(2 + sqrt(u))
+}
