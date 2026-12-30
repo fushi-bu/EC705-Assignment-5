@@ -116,3 +116,36 @@ c(optimal_consumption, optimal_l, optimal_expected_utility)
 inverse_cdf <- function(u) {
   return(2 + sqrt(u))
 }
+# Getting our sample of epsilon values from the inverse CDF method:
+set.seed(705)
+N <- 10000
+u <- runif(N)
+e_samples <- inverse_cdf(u)
+
+#we can keep the first part of the objective function the same, but we need to change the second part to use our simulated samples of epsilon instead of using quadrature.
+second_part_mc <- function(l) {
+  return(assignment5_inputs$beta * mean(l ^ e_samples))
+}
+objective_function_mc <- function(l) {
+  return(first_part(l) - second_part_mc(l))
+}
+
+#recall our test values of l from before and compare the two approaches:
+test_l_values <- c(0, 0.5, 1, 2, 3, 4)
+sapply(test_l_values, objective_function_mc)
+sapply(test_l_values, objective_function)
+# [1]   0.0000000   0.8402026   0.4142136  -4.4303692 -16.8716075 -39.5459337
+# [1]   0.0000000   0.8403315   0.4142136  -4.4321688 -16.8761523 -39.5511999
+# roughly the same, but not exactly the same since we are using random draws in the Monte Carlo simulation.
+# notice also that for l = 1, the objective function is exactly the same since l ^ e = 1 for all e, so the expected value of l ^ e is also 1.
+# everythig is matching up, we're pretty good to go!
+
+optimize(objective_function_mc, c(0,10), maximum = TRUE) # no need to go higher than 10 same reason as before
+optimal_l_mc = optimize(objective_function_mc, c(0,10), maximum = TRUE)$maximum
+optimal_expected_utility_mc = optimize(objective_function_mc, c(0,10), maximum = TRUE)$objective
+optimal_consumption_mc = optimal_l_mc * assignment5_inputs$w
+c(optimal_consumption_mc, optimal_l_mc, optimal_expected_utility_mc)
+# [1] 1.0851047 0.5425524 0.8436365
+# And we're done with the second approach! Now for the checks...
+
+# 1. Check feasibility and the relevant optimality conditions for each returned solution
